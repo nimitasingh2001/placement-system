@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router';
-import { api } from '../api/client';
 import type { StudentProfile } from '../api/types';
 import { useAuth } from '../auth/context';
+import { useApi } from '../hooks/useApi';
 
 const studentLinks = [
   { to: '/jobs', label: 'Jobs for you' },
@@ -17,15 +16,8 @@ const adminLinks = [
 
 export default function AppLayout() {
   const { session, logout } = useAuth();
-  const [studentName, setStudentName] = useState('');
-
-  useEffect(() => {
-    if (session?.role !== 'Student') return;
-    api<StudentProfile>('/api/me/profile')
-      .then((p) => setStudentName(`${p.firstName} ${p.lastName ?? ''}`.trim()))
-      .catch(() => setStudentName(''));
-  }, [session]);
-
+  const { data: profile } = useApi<StudentProfile>(session?.role === 'Student' ? '/api/me/profile' : null);
+  const studentName = profile ? `${profile.firstName} ${profile.lastName ?? ''}`.trim() : '';
   const isAdmin = session?.role === 'Admin';
   const links = isAdmin ? adminLinks : studentLinks;
 

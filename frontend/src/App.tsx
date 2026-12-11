@@ -5,6 +5,9 @@ import Placeholder from './components/Placeholder';
 import RequireRole from './components/RequireRole';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import ApplicationsPage from './pages/student/ApplicationsPage';
+import JobsPage from './pages/student/JobsPage';
+import ProfilePage from './pages/student/ProfilePage';
 
 // "/" sends each person to their own home screen
 function RoleHome() {
@@ -22,9 +25,9 @@ export default function App() {
 
       <Route element={<RequireRole role="Student" />}>
         <Route element={<AppLayout />}>
-          <Route path="jobs" element={<Placeholder title="Jobs for you" />} />
-          <Route path="applications" element={<Placeholder title="Where things stand" />} />
-          <Route path="profile" element={<Placeholder title="Your details" />} />
+          <Route path="jobs" element={<JobsPage />} />
+          <Route path="applications" element={<ApplicationsPage />} />
+          <Route path="profile" element={<ProfilePage />} />
         </Route>
       </Route>
 
