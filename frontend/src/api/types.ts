@@ -71,3 +71,48 @@ export type MyApplication = {
   companyName: string;
   offeredPackageLpa: number | null;
 };
+
+export type Paged<T> = { items: T[]; page: number; pageSize: number; totalCount: number };
+
+export type BatchStats = {
+  graduationYear: number;
+  totalStudents: number;
+  placedCount: number;
+  placementPct: number | null;
+};
+
+export type CompanyHiring = {
+  companyId: number;
+  companyName: string;
+  hires: number;
+  avgPackageLpa: number | null;
+  maxPackageLpa: number | null;
+};
+
+export type StatusCount = { status: ApplicationStatus; count: number };
+
+export type ApplicationRow = {
+  applicationId: number;
+  appliedOn: string;
+  status: ApplicationStatus;
+  studentId: number;
+  rollNo: string;
+  studentName: string;
+  cgpa: number;
+  jobId: number;
+  jobTitle: string;
+  companyId: number;
+  companyName: string;
+};
+
+export type JobListItem = {
+  jobId: number;
+  title: string;
+  companyId: number;
+  companyName: string;
+  location: string;
+  minCgpa: number;
+  packageLpa: number;
+  deadline: string;
+  status: string;
+};

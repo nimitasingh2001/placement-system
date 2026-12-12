@@ -8,6 +8,7 @@ import RegisterPage from './pages/RegisterPage';
 import ApplicationsPage from './pages/student/ApplicationsPage';
 import JobsPage from './pages/student/JobsPage';
 import ProfilePage from './pages/student/ProfilePage';
+import OverviewPage from './pages/admin/OverviewPage';
 
 // "/" sends each person to their own home screen
 function RoleHome() {
@@ -33,7 +34,7 @@ export default function App() {
 
       <Route element={<RequireRole role="Admin" />}>
         <Route element={<AppLayout />}>
-          <Route path="admin" element={<Placeholder title="Overview" />} />
+          <Route path="admin" element={<OverviewPage />} />
           <Route path="admin/manage" element={<Placeholder title="Manage" />} />
         </Route>
       </Route>
