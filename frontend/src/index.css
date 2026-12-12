@@ -281,3 +281,20 @@ td {
   grid-template-columns: 1fr 1fr;
   gap: 12px
 }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0
+}
+
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 10;
+  background: #fff;
+  color: #1d2433;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid #3b5bdb
+}

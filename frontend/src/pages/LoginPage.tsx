@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link, Navigate } from 'react-router';
 import { errorMessage } from '../api/client';
 import { useAuth } from '../auth/context';
@@ -9,6 +9,12 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // was the user sent here because the session ended? Read it once, then forget it.
+  const [expired] = useState(() => sessionStorage.getItem('placement.expired') === '1');
+  useEffect(() => {
+    sessionStorage.removeItem('placement.expired');
+  }, []);
 
   if (session) return <Navigate to="/" replace />;   // already signed in
 
@@ -29,6 +35,10 @@ export default function LoginPage() {
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
       <form className="card stack" style={{ width: '100%', maxWidth: 420, padding: 32 }} onSubmit={onSubmit}>
         <div>
+          {expired && !error && (
+            <p role="status" className="mu">Your session ended, so we signed you out. Please log in again.</p>
+          )}
+
           <h1>Welcome back</h1>
           <p className="mu">Log in to see jobs that fit your skills.</p>
         </div>

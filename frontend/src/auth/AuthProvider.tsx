@@ -9,8 +9,25 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     clearSession();
-    setSession(null);   // the route guards notice this and send the user to the login page
+    setSession(null);
   }, []);
+
+  // signing out because the token ran out (not because the user clicked Log out)
+  const expire = useCallback(() => {
+    sessionStorage.setItem('placement.expired', '1');
+    logout();
+  }, [logout]);
+
+  useEffect(() => {
+    setUnauthorizedHandler(expire);
+    return () => setUnauthorizedHandler(null);
+  }, [expire]);
+
+  useEffect(() => {
+    if (!session) return;
+    const timer = window.setTimeout(expire, Math.max(expiresInMs(session), 0));
+    return () => window.clearTimeout(timer);
+  }, [session, expire]);
 
   const login = useCallback(async (email: string, password: string) => {
     const result = await api<AuthResponse>('/api/auth/login', {
