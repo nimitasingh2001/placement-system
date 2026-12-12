@@ -116,3 +116,11 @@ export type JobListItem = {
   deadline: string;
   status: string;
 };
+
+export type Company = {
+  companyId: number;
+  companyName: string;
+  industry: string | null;
+  location: string;
+  website: string;
+};
