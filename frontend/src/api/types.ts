@@ -124,3 +124,17 @@ export type Company = {
   location: string;
   website: string;
 };
+
+export type StudentListItem = {
+  studentId: number;
+  rollNo: string;
+  firstName: string;
+  lastName: string | null;
+  email: string;
+  phone: string;
+  course: string;
+  cgpa: number;
+  graduationYear: number;
+  isActive: boolean;
+  hasAccount: boolean;
+};
